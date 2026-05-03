@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal — Nido Family</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --terracota: #E07A5F;
+      --terracota-light: #FDF4F2;
+      --terracota-dark: #C4614A;
+      --navy: #3D405B;
+      --bg: #FAFAF8;
+      --surface: #FFFFFF;
+      --text: #2C2C2C;
+      --text-muted: #888888;
+      --border: #EEEDE9;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 20px 0; position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 760px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
+    .logo-mark { width: 36px; height: 36px; background: var(--terracota); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo-mark svg { width: 20px; height: 20px; fill: white; }
+    .logo-text { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; color: var(--navy); letter-spacing: -0.3px; }
+    .logo-text span { color: var(--terracota); }
+    .nav-tabs { max-width: 760px; margin: 0 auto; padding: 32px 24px 0; display: flex; gap: 8px; }
+    .nav-tab { padding: 8px 20px; border-radius: 100px; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; transition: all 0.2s; color: var(--text-muted); background: transparent; border: 1.5px solid var(--border); }
+    .nav-tab.active, .nav-tab:hover { background: var(--terracota); border-color: var(--terracota); color: white; }
+    .hero { max-width: 760px; margin: 0 auto; padding: 48px 24px 16px; }
+    .hero-label { display: inline-flex; align-items: center; gap: 6px; background: var(--terracota-light); color: var(--terracota-dark); font-size: 12px; font-weight: 500; padding: 4px 12px; border-radius: 100px; margin-bottom: 16px; letter-spacing: 0.3px; text-transform: uppercase; }
+    .hero h1 { font-family: 'Fraunces', serif; font-size: clamp(32px, 5vw, 48px); font-weight: 700; color: var(--navy); line-height: 1.15; letter-spacing: -1px; margin-bottom: 12px; }
+    .hero h1 em { font-style: italic; color: var(--terracota); }
+    .hero-meta { font-size: 14px; color: var(--text-muted); }
+    .section { max-width: 760px; margin: 0 auto; padding: 0 24px; display: none; }
+    .section.active { display: block; }
+    .doc-body { padding: 40px 0 80px; }
+    .doc-section { margin-bottom: 48px; }
+    .doc-section h2 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; color: var(--navy); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+    .section-number { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: var(--terracota-light); color: var(--terracota); border-radius: 8px; font-size: 13px; font-weight: 700; flex-shrink: 0; font-family: 'DM Sans', sans-serif; }
+    .doc-section h3 { font-size: 16px; font-weight: 500; color: var(--text); margin: 20px 0 8px; }
+    .doc-section p { font-size: 15px; color: #555; margin-bottom: 12px; line-height: 1.75; }
+    .doc-section ul { margin: 8px 0 16px 0; padding-left: 0; list-style: none; }
+    .doc-section ul li { font-size: 15px; color: #555; padding: 6px 0 6px 24px; position: relative; line-height: 1.65; }
+    .doc-section ul li::before { content: ''; position: absolute; left: 6px; top: 14px; width: 6px; height: 6px; background: var(--terracota); border-radius: 50%; opacity: 0.6; }
+    .highlight-box { background: var(--terracota-light); border-left: 3px solid var(--terracota); border-radius: 0 12px 12px 0; padding: 16px 20px; margin: 16px 0 24px; }
+    .highlight-box p { font-size: 14px; color: var(--navy); margin: 0; line-height: 1.6; }
+    .highlight-box strong { color: var(--terracota-dark); }
+    .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px; margin: 24px 0; }
+    .info-card p { margin: 0; }
+    .data-table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 14px; }
+    .data-table th { background: var(--navy); color: white; padding: 10px 16px; text-align: left; font-weight: 500; font-size: 13px; }
+    .data-table th:first-child { border-radius: 10px 0 0 0; }
+    .data-table th:last-child { border-radius: 0 10px 0 0; }
+    .data-table td { padding: 10px 16px; border-bottom: 1px solid var(--border); color: #555; vertical-align: top; line-height: 1.5; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:nth-child(even) td { background: #FAFAFA; }
+    .contact-block { background: var(--navy); border-radius: 20px; padding: 32px; margin-top: 48px; color: white; }
+    .contact-block h3 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; color: white; }
+    .contact-block p { color: rgba(255,255,255,0.7); font-size: 15px; margin-bottom: 16px; }
+    .contact-block a { display: inline-flex; align-items: center; gap: 8px; background: var(--terracota); color: white; padding: 10px 20px; border-radius: 100px; text-decoration: none; font-size: 14px; font-weight: 500; transition: background 0.2s; }
+    .contact-block a:hover { background: var(--terracota-dark); }
+    footer { border-top: 1px solid var(--border); padding: 32px 24px; margin-top: 40px; }
+    .footer-inner { max-width: 760px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .footer-inner p { font-size: 13px; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 16px; }
+    .footer-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--terracota); }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 28px; }
+      .data-table { font-size: 13px; }
+      .data-table th, .data-table td { padding: 8px 10px; }
+      .contact-block { padding: 24px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </div>
+      <span class="logo-text">Nido <span>Family</span></span>
+    </div>
+  </header>
+
+  <div class="nav-tabs">
+    <a class="nav-tab active" onclick="showSection('privacy', this)" href="#">Privacy Policy</a>
+    <a class="nav-tab" onclick="showSection('terms', this)" href="#">Terms &amp; Conditions</a>
+  </div>
+
+  <!-- PRIVACY POLICY -->
+  <div class="section active" id="privacy">
+    <div class="hero">
+      <div class="hero-label">Legal</div>
+      <h1>Privacy <em>Policy</em></h1>
+      <p class="hero-meta">Last updated: May 2025 · Applies to Nido Family (iOS)</p>
+    </div>
+    <div class="doc-body">
+
+      <div class="highlight-box">
+        <p><strong>Plain language summary:</strong> Nido Family only collects data necessary for the app to work. We never sell your data, we show no ads, and you can delete your account and all your data at any time directly from the app.</p>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">1</span> Data Controller</h2>
+        <p>The data controller responsible for your personal data is:</p>
+        <div class="info-card">
+          <p><strong>Daniel Fernández</strong><br/>Independent Developer<br/>Application: Nido Family<br/>Contact: <a href="mailto:privacy@nidofamily.app" style="color:var(--terracota)">privacy@nidofamily.app</a></p>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">2</span> What Data We Collect</h2>
+        <p>We collect only the data necessary for the application to function:</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Data</th><th>Why we collect it</th><th>Where it's stored</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Name</strong></td><td>To identify you within your family group</td><td>Firebase Firestore (Google)</td></tr>
+            <tr><td><strong>Email address</strong></td><td>Authentication and account verification</td><td>Firebase Auth (Google)</td></tr>
+            <tr><td><strong>Profile photo</strong></td><td>Personalisation and visual identification</td><td>Firebase Storage (Google)</td></tr>
+            <tr><td><strong>Family data</strong></td><td>To coordinate childcare and pet care</td><td>Firebase Firestore (Google)</td></tr>
+            <tr><td><strong>Requests and events</strong></td><td>Core app functionality</td><td>Firebase Firestore (Google)</td></tr>
+            <tr><td><strong>Notification token</strong></td><td>To send push notifications</td><td>Firebase Cloud Messaging (Google)</td></tr>
+            <tr><td><strong>Subscription status</strong></td><td>To manage Nido Plus access</td><td>Apple StoreKit / Firebase</td></tr>
+          </tbody>
+        </table>
+        <h3>Data about minors</h3>
+        <p>Nido Family may contain information about minors voluntarily entered by their parents or legal guardians (name, date of birth, photo). This information is handled with particular care and is never shared with third parties. Parents or guardians are solely responsible for the information they enter about minors.</p>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">3</span> How We Use Your Data</h2>
+        <ul>
+          <li>Creating and managing your user account</li>
+          <li>Allowing you to create and join family groups</li>
+          <li>Sending and receiving care requests between family members</li>
+          <li>Displaying the shared family calendar</li>
+          <li>Sending push notifications about requests and events</li>
+          <li>Managing your Nido Plus subscription</li>
+          <li>Syncing events with Apple Calendar if you voluntarily enable it</li>
+          <li>Improving the application through anonymous usage analytics</li>
+        </ul>
+        <p>We do not use your data for advertising purposes, nor do we share it with third parties for commercial purposes.</p>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">4</span> Legal Basis for Processing</h2>
+        <ul>
+          <li><strong>Contract performance:</strong> to provide the service you signed up for</li>
+          <li><strong>Consent:</strong> for optional features such as profile photo or Apple Calendar sync</li>
+          <li><strong>Legitimate interest:</strong> for application security and fraud prevention</li>
+          <li><strong>Legal obligation:</strong> when required by applicable law</li>
+        </ul>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">5</span> Who We Share Your Data With</h2>
+        <ul>
+          <li><strong>Google Firebase</strong> — database, authentication and storage. Servers in Europe (eur3 — Frankfurt/Belgium). <a href="https://firebase.google.com/support/privacy" target="_blank" style="color:var(--terracota)">Firebase Privacy Policy</a></li>
+          <li><strong>Apple Inc.</strong> — Sign in with Apple, subscription management and push notifications. <a href="https://www.apple.com/legal/privacy/en/" target="_blank" style="color:var(--terracota)">Apple Privacy Policy</a></li>
+        </ul>
+        <p>We do not sell, rent or share your personal data with any third party for commercial or advertising purposes.</p>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">6</span> How Long We Keep Your Data</h2>
+        <ul>
+          <li>While your account is active, your data is retained to provide the service</li>
+          <li>When you delete your account, all your data is permanently deleted within 30 days</li>
+          <li>Subscription data may be retained as required by Apple or applicable tax regulations</li>
+          <li>Security logs are retained for a maximum of 90 days</li>
+        </ul>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">7</span> Your Rights (GDPR)</h2>
+        <ul>
+          <li><strong>Access:</strong> request a copy of the data we hold about you</li>
+          <li><strong>Rectification:</strong> correct inaccurate or incomplete data</li>
+          <li><strong>Erasure:</strong> delete your account and all data from Profile → Delete Account</li>
+          <li><strong>Portability:</strong> receive your data in a machine-readable format</li>
+          <li><strong>Objection:</strong> object to processing in certain circumstances</li>
+          <li><strong>Restriction:</strong> request that we limit the processing of your data</li>
+        </ul>
+        <p>Write to <a href="mailto:privacy@nidofamily.app" style="color:var(--terracota)">privacy@nidofamily.app</a>. We will respond within 30 days. You also have the right to lodge a complaint with your local data protection authority.</p>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">8</span> Security</h2>
+        <ul>
+          <li>Encrypted communications via HTTPS/TLS</li>
+          <li>Firestore security rules ensuring each user only accesses their own and their family's data</li>
+          <li>Secure authentication via Firebase Auth or Sign in with Apple</li>
+          <li>Passwords are never stored in plain text</li>
+        </ul>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">9</span> Push Notifications</h2>
+        <p>The application may send you push notifications for new requests, responses and event reminders. You can disable notifications at any time from iPhone Settings or from the notifications section in your in-app profile.</p>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">10</span> Apple Calendar Sync</h2>
+        <p>Apple Calendar synchronisation is completely optional. If enabled, confirmed Nido events are added to a dedicated calendar on your iPhone. This sync occurs solely on your device.</p>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">11</span> Changes to This Policy</h2>
+        <p>We may update this policy from time to time. When we make significant changes, we will notify you via an in-app notification or by email. The last updated date is always visible at the top of this page.</p>
+      </div>
+
+      <div class="contact-block">
+        <h3>Questions about your privacy?</h3>
+        <p>We're here to help. Write to us and we'll respond within 48 hours.</p>
+        <a href="mailto:privacy@nidofamily.app">📧 privacy@nidofamily.app</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TERMS & CONDITIONS -->
+  <div class="section" id="terms">
+    <div class="hero">
+      <div class="hero-label">Legal</div>
+      <h1>Terms &amp; <em>Conditions</em></h1>
+      <p class="hero-meta">Last updated: May 2025 · Applies to Nido Family (iOS)</p>
+    </div>
+    <div class="doc-body">
+
+      <div class="highlight-box">
+        <p><strong>Plain language summary:</strong> By using Nido Family you agree to these terms. The app is a family coordination service. You are responsible for the data you enter. We offer a free plan and a paid subscription (Nido Plus) managed by Apple.</p>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">1</span> Acceptance of Terms</h2>
+        <p>By downloading, installing or using Nido Family ("the app", "the service") you agree to be bound by these Terms and Conditions. If you do not agree, you must not use the application.</p>
+        <p>These terms are governed by Spanish law and applicable European Union regulations.</p>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">2</span> Description of Service</h2>
+        <p>Nido Family is an iOS mobile application designed to help families coordinate the care of children and pets. The service includes:</p>
+        <ul>
+          <li>Creating and managing family groups</li>
+          <li>Sending and receiving care requests</li>
+          <li>Shared family calendar</li>
+          <li>Push notifications</li>
+          <li>Optional Apple Calendar synchronisation</li>
+          <li>Additional features in the Nido Plus plan</li>
+        </ul>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">3</span> Registration and Account</h2>
+        <p>To use Nido Family you must create an account with a valid email or via Sign in with Apple. You are responsible for:</p>
+        <ul>
+          <li>Maintaining the confidentiality of your login credentials</li>
+          <li>All activity that occurs under your account</li>
+          <li>Notifying us immediately of any unauthorised use</li>
+          <li>Providing accurate and up-to-date profile information</li>
+        </ul>
+        <p>Creating fake accounts, using third-party emails without consent, or impersonating others is strictly prohibited.</p>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">4</span> Free Plan and Nido Plus</h2>
+
+        <h3>Free plan</h3>
+        <ul>
+          <li>Up to 4 members per family</li>
+          <li>Up to 10 requests per month</li>
+          <li>No Apple Calendar synchronisation</li>
+          <li>No recurring requests</li>
+        </ul>
+
+        <h3>Free trial</h3>
+        <p>When you create a new family, a 7-day free trial of Nido Plus is automatically activated. No credit card required. The trial can only be used once per Apple ID.</p>
+
+        <h3>Nido Plus</h3>
+        <ul>
+          <li><strong>Monthly:</strong> €2.99/month</li>
+          <li><strong>Annual:</strong> €24.99/year (equivalent to €2.08/month)</li>
+        </ul>
+        <p>The subscription applies to one family. All members automatically benefit if the administrator has an active Nido Plus subscription.</p>
+
+        <h3>Billing and renewal</h3>
+        <p>Subscriptions are managed entirely by Apple through the App Store and renew automatically unless cancelled at least 24 hours before renewal. Manage or cancel from Settings → Apple ID → Subscriptions.</p>
+
+        <h3>Refunds</h3>
+        <p>Refunds are handled by Apple. Visit <a href="https://reportaproblem.apple.com" target="_blank" style="color:var(--terracota)">reportaproblem.apple.com</a> to request one.</p>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">5</span> Acceptable Use</h2>
+        <p>The following are prohibited:</p>
+        <ul>
+          <li>Using the app to harass, threaten or harm other users</li>
+          <li>Entering false or misleading information</li>
+          <li>Attempting to access other families' data without authorisation</li>
+          <li>Using the app for illegal activities</li>
+          <li>Reverse engineering or attempting to extract source code</li>
+          <li>Abusing the free trial by creating multiple accounts</li>
+          <li>Using bots or automated systems to interact with the service</li>
+        </ul>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">6</span> User Content</h2>
+        <p>You are solely responsible for all content you enter: names, photos, notes, events and any other information. By entering content you declare that you have the right to share it and have obtained necessary consent for data about others, especially minors.</p>
+        <p>Nido Family acts solely as a technical service provider with no editorial control over private family group content.</p>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">7</span> Service Availability</h2>
+        <p>We strive for continuous availability but do not guarantee 100% uptime. The service may be interrupted due to maintenance, technical issues, or third-party service interruptions (Firebase, Apple). We shall not be liable for losses from temporary interruptions.</p>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">8</span> Intellectual Property</h2>
+        <p>Nido Family and all its elements are the exclusive property of Daniel Fernández. You are granted a limited, non-exclusive, non-transferable licence to use the application on your personal iOS devices for the purposes described herein.</p>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">9</span> Limitation of Liability</h2>
+        <p>To the maximum extent permitted by law, Nido Family shall not be liable for indirect or consequential damages, data loss outside our control, incorrect use by the user, disputes between family members, or consequences of care arrangements made through the app.</p>
+        <p>Nido Family is a coordination tool. Care decisions are the sole responsibility of users and their families.</p>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">10</span> Cancellation and Deletion</h2>
+        <p>You may delete your account at any time from Profile → Delete Account. All personal data will be permanently deleted. Cancelling Nido Plus does not delete your account — you simply revert to the free plan at the end of the billing period.</p>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">11</span> Changes to These Terms</h2>
+        <p>We may modify these terms at any time. For significant changes, we will notify you at least 15 days in advance via in-app notification. Continued use after the new terms take effect implies acceptance.</p>
+      </div>
+
+      <div class="doc-section">
+        <h2><span class="section-number">12</span> Governing Law and Jurisdiction</h2>
+        <p>These terms are governed by Spanish law. For any disputes, the parties submit to the courts of the user's place of residence in accordance with applicable consumer protection regulations.</p>
+      </div>
+
+      <div class="contact-block">
+        <h3>Questions about these terms?</h3>
+        <p>Write to us and we'll explain everything in plain language.</p>
+        <a href="mailto:legal@nidofamily.app">📧 legal@nidofamily.app</a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© 2025 Nido Family · All rights reserved</p>
+      <div class="footer-links">
+        <a href="#" onclick="showSection('privacy', document.querySelectorAll('.nav-tab')[0])">Privacy</a>
+        <a href="#" onclick="showSection('terms', document.querySelectorAll('.nav-tab')[1])">Terms</a>
+        <a href="mailto:privacy@nidofamily.app">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function showSection(id, el) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (el) el.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return false;
+    }
+  </script>
+
+</body>
+</html>
